@@ -1,0 +1,40 @@
+Authentication-Results: mx.alici.example; spf=pass
+ smtp.mailfrom=sirket-portal.example; dkim=pass
+ header.d=sirket-portal.example; dmarc=pass header.from=sirket-portal.example
+Received: from relay.gonderen.example (relay.gonderen.example [198.51.100.7])
+ by mx.alici.example with ESMTPS; Mon, 14 Dec 2026 09:30:00 +0000
+Received:
+ from localhost by relay.gonderen.example; Mon, 14 Dec 2026 09:30:00 +0000
+Return-Path: <ik@sirket-portal.example>
+From: =?utf-8?q?=C4=B0nsan_Kaynaklar=C4=B1?= <ik@sirket-portal.example>
+To: calisanlar@alici.example
+Subject: Yeni =?utf-8?q?maa=C5=9F?= tablosu 2027
+Date: Mon, 14 Dec 2026 09:30:00 +0000
+Message-ID: <macro@phishlens.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============7031492222251056440=="
+
+--===============7031492222251056440==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
+
+RGXEn2VybGkgw6dhbMSxxZ9hbmxhcsSxbcSxeiwKCjIwMjcgbWFhxZ8gdGFibG9zdSBla3RlZGly
+LiBHw7Zyw7xudMO8bGVtZWsgacOnaW4gYmVsZ2V5aSBhw6fEsXAgJ8Sww6dlcmnEn2kgRXRraW5s
+ZcWfdGlyJyBkw7zEn21lc2luZSBiYXPEsW7EsXouCg==
+
+--===============7031492222251056440==
+Content-Type: application/vnd.ms-word.document.macroEnabled.12
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="maas_tablosu_2027.docm"
+MIME-Version: 1.0
+
+UEsDBBQAAAAAAJWdkF3HHBc8CAAAAAgAAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbDxUeXBlcy8+
+UEsDBBQAAAAAAJWdkF3dWoYNDQAAAA0AAAARAAAAd29yZC9kb2N1bWVudC54bWw8dzpkb2N1bWVu
+dC8+UEsDBBQAAAAAAJWdkF0IVwYdHAAAABwAAAATAAAAd29yZC92YmFQcm9qZWN0LmJpblBoaXNo
+TGVucyBkZW1vIC0gbm90IGEgbWFjcm9QSwECFAMUAAAAAACVnZBdxxwXPAgAAAAIAAAAEwAAAAAA
+AAAAAAAAgAEAAAAAW0NvbnRlbnRfVHlwZXNdLnhtbFBLAQIUAxQAAAAAAJWdkF3dWoYNDQAAAA0A
+AAARAAAAAAAAAAAAAACAATkAAAB3b3JkL2RvY3VtZW50LnhtbFBLAQIUAxQAAAAAAJWdkF0IVwYd
+HAAAABwAAAATAAAAAAAAAAAAAACAAXUAAAB3b3JkL3ZiYVByb2plY3QuYmluUEsFBgAAAAADAAMA
+wQAAAMIAAAAAAA==
+
+--===============7031492222251056440==--

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phishlens"
+version = "0.1.0"
+description = "Analyse suspicious e-mails (.eml) offline: sender authentication, deceptive links, dangerous attachments and pressure language, with a risk score and IOC export."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "cagri-yalcin" }]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["phishing", "email-security", "blue-team", "soc", "dfir", "ioc", "spf", "dkim", "dmarc"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+phishlens = "phishlens.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

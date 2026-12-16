@@ -1,0 +1,36 @@
+Authentication-Results: mx.alici.example; spf=softfail
+ smtp.mailfrom=kargo-takip.example; dkim=none; dmarc=none
+Received: from relay.gonderen.example (relay.gonderen.example [198.51.100.7])
+ by mx.alici.example with ESMTPS; Mon, 14 Dec 2026 09:30:00 +0000
+Received:
+ from localhost by relay.gonderen.example; Mon, 14 Dec 2026 09:30:00 +0000
+Return-Path: <noreply@kargo-takip.example>
+From: "DHL Express" <noreply@kargo-takip.example>
+To: ayse@alici.example
+Subject: Kargonuz teslim edilemedi
+Date: Mon, 14 Dec 2026 09:30:00 +0000
+Message-ID: <cargo@phishlens.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============8766550240512156154=="
+
+--===============8766550240512156154==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+De=C4=9Ferli m=C3=BC=C5=9Fterimiz,
+
+G=C3=B6nderiniz teslim edilemedi. Adres bilgilerinizi g=C3=BCncellemek i=C3=
+=A7in ekteki formu doldurun.
+=C5=9Eifre: 2026
+
+--===============8766550240512156154==
+Content-Type: application/zip
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="kargo_bilgi.zip"
+MIME-Version: 1.0
+
+UEsDBBQAAQAAAJWdkF1cSVr4IQAAACEAAAAUAAAAS2FyZ29fVGFraXBfRm9ybXUuanMvLyBQaGlz
+aExlbnMgZGVtbyAtIG5vdCBhIHNjcmlwdApQSwECFAMUAAEAAACVnZBdXEla+CEAAAAhAAAAFAAA
+AAAAAAAAAAAAgAEAAAAAS2FyZ29fVGFraXBfRm9ybXUuanNQSwUGAAAAAAEAAQBCAAAAUwAAAAAA
+
+--===============8766550240512156154==--

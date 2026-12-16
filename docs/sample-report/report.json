@@ -1,0 +1,625 @@
+{
+  "tool": "phishlens",
+  "version": "0.1.0",
+  "results": [
+    {
+      "tool": "phishlens",
+      "version": "0.1.0",
+      "file": "01-legit-newsletter.eml",
+      "message": {
+        "subject": "Aralık bülteni: yeni blog yazıları",
+        "from": "bulten@example.com",
+        "from_name": "Örnek Blog",
+        "reply_to": [],
+        "return_path": "bounce@example.com",
+        "date": "Mon, 14 Dec 2026 09:30:00 +0000",
+        "message_id": "<newsletter@phishlens.example>"
+      },
+      "authentication": {
+        "spf": "pass",
+        "dkim": "pass",
+        "dmarc": "pass"
+      },
+      "score": 0,
+      "verdict": "no indicators found",
+      "counts": {
+        "info": 0,
+        "low": 0,
+        "medium": 0,
+        "high": 0,
+        "critical": 0
+      },
+      "findings": [],
+      "iocs": {
+        "urls": [
+          "https://example.com/abonelik/iptal",
+          "https://example.com/blog"
+        ],
+        "domains": [
+          "example.com"
+        ],
+        "ips": [],
+        "sha256": [],
+        "sender": [
+          "bulten@example.com"
+        ]
+      }
+    },
+    {
+      "tool": "phishlens",
+      "version": "0.1.0",
+      "file": "02-paypal-lookalike.eml",
+      "message": {
+        "subject": "Hesabınız askıya alındı - hemen doğrulayın",
+        "from": "service@paypa1-secure.example",
+        "from_name": "PayPal Güvenlik",
+        "reply_to": [],
+        "return_path": "bounce@mailer-x.example",
+        "date": "Mon, 14 Dec 2026 09:30:00 +0000",
+        "message_id": "<paypal@phishlens.example>"
+      },
+      "authentication": {
+        "spf": "fail",
+        "dkim": "none",
+        "dmarc": "fail"
+      },
+      "score": 100,
+      "verdict": "likely phishing",
+      "counts": {
+        "info": 0,
+        "low": 2,
+        "medium": 2,
+        "high": 5,
+        "critical": 1
+      },
+      "findings": [
+        {
+          "rule_id": "PL-LNK-005",
+          "category": "links",
+          "severity": "critical",
+          "title": "Look-alike PayPal domain",
+          "detail": "The host resembles PayPal but is not one of its real domains.",
+          "evidence": [
+            "http://paypa1-secure.example/signin/verify"
+          ]
+        },
+        {
+          "rule_id": "PL-CNT-002",
+          "category": "content",
+          "severity": "high",
+          "title": "Asks for credentials or card data",
+          "detail": "Legitimate companies never ask for passwords, PINs or card numbers by e-mail.",
+          "evidence": [
+            "\"sifren\"",
+            "\"kart numara\""
+          ]
+        },
+        {
+          "rule_id": "PL-LNK-003",
+          "category": "links",
+          "severity": "high",
+          "title": "Link text hides the real destination",
+          "detail": "The link shows one address but opens another.",
+          "evidence": [
+            "shown \"https://www.paypal.com/signin\" -> http://paypa1-secure.example/signin/verify"
+          ]
+        },
+        {
+          "rule_id": "PL-SND-001",
+          "category": "sender",
+          "severity": "high",
+          "title": "DMARC failed",
+          "detail": "The receiving server rejected the alignment of paypa1-secure.example with its SPF/DKIM results. The visible From address is probably forged.",
+          "evidence": [
+            "dmarc=fail"
+          ]
+        },
+        {
+          "rule_id": "PL-SND-002",
+          "category": "sender",
+          "severity": "high",
+          "title": "SPF fail",
+          "detail": "The sending server is not authorised to send mail for this domain.",
+          "evidence": [
+            "spf=fail"
+          ]
+        },
+        {
+          "rule_id": "PL-SND-007",
+          "category": "sender",
+          "severity": "high",
+          "title": "Sender domain imitates PayPal",
+          "detail": "The From domain looks like a well-known brand but is not one of its real domains.",
+          "evidence": [
+            "paypa1-secure.example"
+          ]
+        },
+        {
+          "rule_id": "PL-CNT-001",
+          "category": "content",
+          "severity": "medium",
+          "title": "Urgency or threat",
+          "detail": "Pressure to act immediately is the core of most phishing.",
+          "evidence": [
+            "\"24 saat\"",
+            "\"hemen\"",
+            "\"askiya al\"",
+            "\"kapatilacak\""
+          ]
+        },
+        {
+          "rule_id": "PL-LNK-012",
+          "category": "links",
+          "severity": "medium",
+          "title": "Login/payment link without HTTPS",
+          "detail": "A sign-in or payment link that is not encrypted.",
+          "evidence": [
+            "http://paypa1-secure.example/signin/verify"
+          ]
+        },
+        {
+          "rule_id": "PL-CNT-006",
+          "category": "content",
+          "severity": "low",
+          "title": "Generic greeting",
+          "detail": "Real providers address you by name; mass phishing cannot.",
+          "evidence": [
+            "\"sayin musteri\""
+          ]
+        },
+        {
+          "rule_id": "PL-SND-005",
+          "category": "sender",
+          "severity": "low",
+          "title": "Return-Path domain differs from From",
+          "detail": "Bounces go to a different domain than the visible sender. Normal for mailing services, suspicious when combined with other findings.",
+          "evidence": [
+            "From: paypa1-secure.example",
+            "Return-Path: mailer-x.example"
+          ]
+        }
+      ],
+      "iocs": {
+        "urls": [
+          "http://paypa1-secure.example/signin/verify"
+        ],
+        "domains": [
+          "paypa1-secure.example"
+        ],
+        "ips": [],
+        "sha256": [],
+        "sender": [
+          "service@paypa1-secure.example"
+        ]
+      }
+    },
+    {
+      "tool": "phishlens",
+      "version": "0.1.0",
+      "file": "03-invoice-double-extension.eml",
+      "message": {
+        "subject": "Fatura - Ödeme gecikti (INV-2026-1187)",
+        "from": "muhasebe@tedarikci.example",
+        "from_name": "Tedarikçi Muhasebe",
+        "reply_to": [
+          "tedarikci.muhasebe@gmail.com"
+        ],
+        "return_path": "muhasebe@tedarikci.example",
+        "date": "Mon, 14 Dec 2026 09:30:00 +0000",
+        "message_id": "<invoice@phishlens.example>"
+      },
+      "authentication": {
+        "spf": "softfail",
+        "dkim": "none",
+        "dmarc": "none"
+      },
+      "score": 100,
+      "verdict": "likely phishing",
+      "counts": {
+        "info": 0,
+        "low": 0,
+        "medium": 3,
+        "high": 1,
+        "critical": 1
+      },
+      "findings": [
+        {
+          "rule_id": "PL-ATT-002",
+          "category": "attachments",
+          "severity": "critical",
+          "title": "Double extension",
+          "detail": "The file pretends to be .pdf but is really .exe. Windows hides the last extension by default, so the user sees a harmless name.",
+          "evidence": [
+            "Fatura_INV-2026-1187.pdf.exe (sha256 d98fa38fc50ad695…)"
+          ]
+        },
+        {
+          "rule_id": "PL-SND-006",
+          "category": "sender",
+          "severity": "high",
+          "title": "Replies go to a different domain",
+          "detail": "Pressing Reply sends the answer to someone other than the visible sender: the classic invoice-fraud / CEO-fraud set-up.",
+          "evidence": [
+            "From: muhasebe@tedarikci.example",
+            "Reply-To: tedarikci.muhasebe@gmail.com"
+          ]
+        },
+        {
+          "rule_id": "PL-CNT-001",
+          "category": "content",
+          "severity": "medium",
+          "title": "Urgency or threat",
+          "detail": "Pressure to act immediately is the core of most phishing.",
+          "evidence": [
+            "\"bloke\""
+          ]
+        },
+        {
+          "rule_id": "PL-CNT-003",
+          "category": "content",
+          "severity": "medium",
+          "title": "Payment, invoice or refund bait",
+          "detail": "Unexpected invoices, refunds and failed payments are the most common lures.",
+          "evidence": [
+            "\"fatura\"",
+            "\"odeme\"",
+            "\"iban\""
+          ]
+        },
+        {
+          "rule_id": "PL-SND-002",
+          "category": "sender",
+          "severity": "medium",
+          "title": "SPF softfail",
+          "detail": "The sending server is not authorised to send mail for this domain.",
+          "evidence": [
+            "spf=softfail"
+          ]
+        }
+      ],
+      "iocs": {
+        "urls": [],
+        "domains": [
+          "tedarikci.example"
+        ],
+        "ips": [],
+        "sha256": [
+          "d98fa38fc50ad695f6c6e0d5e75ef0a79483779f5db0bddedd2fac68c9747473"
+        ],
+        "sender": [
+          "muhasebe@tedarikci.example",
+          "tedarikci.muhasebe@gmail.com"
+        ]
+      }
+    },
+    {
+      "tool": "phishlens",
+      "version": "0.1.0",
+      "file": "04-macro-document.eml",
+      "message": {
+        "subject": "Yeni maaş tablosu 2027",
+        "from": "ik@sirket-portal.example",
+        "from_name": "İnsan Kaynakları",
+        "reply_to": [],
+        "return_path": "ik@sirket-portal.example",
+        "date": "Mon, 14 Dec 2026 09:30:00 +0000",
+        "message_id": "<macro@phishlens.example>"
+      },
+      "authentication": {
+        "spf": "pass",
+        "dkim": "pass",
+        "dmarc": "pass"
+      },
+      "score": 50,
+      "verdict": "suspicious",
+      "counts": {
+        "info": 0,
+        "low": 0,
+        "medium": 0,
+        "high": 2,
+        "critical": 0
+      },
+      "findings": [
+        {
+          "rule_id": "PL-ATT-007",
+          "category": "attachments",
+          "severity": "high",
+          "title": "Office document with macros",
+          "detail": "The document contains VBA macros, the most common way malware runs from Office files.",
+          "evidence": [
+            "maas_tablosu_2027.docm (sha256 26da966372b96354…)",
+            "word/vbaProject.bin"
+          ]
+        },
+        {
+          "rule_id": "PL-CNT-007",
+          "category": "content",
+          "severity": "high",
+          "title": "Asks to enable macros or editing",
+          "detail": "Malicious Office files only work after the user presses 'Enable Content'.",
+          "evidence": [
+            "\"icerigi etkinlestir\""
+          ]
+        }
+      ],
+      "iocs": {
+        "urls": [],
+        "domains": [
+          "sirket-portal.example"
+        ],
+        "ips": [],
+        "sha256": [
+          "26da966372b96354a8562d5004e775d6b133851c3c0ba4efc4fac8942e21c0d3"
+        ],
+        "sender": [
+          "ik@sirket-portal.example"
+        ]
+      }
+    },
+    {
+      "tool": "phishlens",
+      "version": "0.1.0",
+      "file": "05-edevlet-ip-link.eml",
+      "message": {
+        "subject": "e-Devlet: Adınıza tanımlı iade bulunmaktadır",
+        "from": "bilgi@edevlet-iade.example",
+        "from_name": "e-Devlet Kapısı",
+        "reply_to": [],
+        "return_path": "x@bulk-sender.example",
+        "date": "Mon, 14 Dec 2026 09:30:00 +0000",
+        "message_id": "<edevlet@phishlens.example>"
+      },
+      "authentication": {
+        "spf": "fail",
+        "dkim": "fail",
+        "dmarc": "fail"
+      },
+      "score": 100,
+      "verdict": "likely phishing",
+      "counts": {
+        "info": 0,
+        "low": 1,
+        "medium": 5,
+        "high": 5,
+        "critical": 0
+      },
+      "findings": [
+        {
+          "rule_id": "PL-CNT-002",
+          "category": "content",
+          "severity": "high",
+          "title": "Asks for credentials or card data",
+          "detail": "Legitimate companies never ask for passwords, PINs or card numbers by e-mail.",
+          "evidence": [
+            "\"tc kimlik\"",
+            "\"kimlik numara\""
+          ]
+        },
+        {
+          "rule_id": "PL-LNK-004",
+          "category": "links",
+          "severity": "high",
+          "title": "Link points to a bare IP address",
+          "detail": "Real services use domain names; IP links are typical for throw-away phishing servers.",
+          "evidence": [
+            "http://192.0.2.45:8080/turkiye.gov.tr/giris"
+          ]
+        },
+        {
+          "rule_id": "PL-SND-001",
+          "category": "sender",
+          "severity": "high",
+          "title": "DMARC failed",
+          "detail": "The receiving server rejected the alignment of edevlet-iade.example with its SPF/DKIM results. The visible From address is probably forged.",
+          "evidence": [
+            "dmarc=fail"
+          ]
+        },
+        {
+          "rule_id": "PL-SND-002",
+          "category": "sender",
+          "severity": "high",
+          "title": "SPF fail",
+          "detail": "The sending server is not authorised to send mail for this domain.",
+          "evidence": [
+            "spf=fail"
+          ]
+        },
+        {
+          "rule_id": "PL-SND-007",
+          "category": "sender",
+          "severity": "high",
+          "title": "Sender domain imitates e-Devlet",
+          "detail": "The From domain looks like a well-known brand but is not one of its real domains.",
+          "evidence": [
+            "edevlet-iade.example"
+          ]
+        },
+        {
+          "rule_id": "PL-CNT-001",
+          "category": "content",
+          "severity": "medium",
+          "title": "Urgency or threat",
+          "detail": "Pressure to act immediately is the core of most phishing.",
+          "evidence": [
+            "\"48 saat\""
+          ]
+        },
+        {
+          "rule_id": "PL-CNT-003",
+          "category": "content",
+          "severity": "medium",
+          "title": "Payment, invoice or refund bait",
+          "detail": "Unexpected invoices, refunds and failed payments are the most common lures.",
+          "evidence": [
+            "\"iade\""
+          ]
+        },
+        {
+          "rule_id": "PL-LNK-008",
+          "category": "links",
+          "severity": "medium",
+          "title": "URL shortener",
+          "detail": "The real destination is hidden behind a shortening service.",
+          "evidence": [
+            "https://bit.ly/edv-iade"
+          ]
+        },
+        {
+          "rule_id": "PL-LNK-011",
+          "category": "links",
+          "severity": "medium",
+          "title": "Unusual port (8080)",
+          "detail": "Web links almost never need an explicit port.",
+          "evidence": [
+            "http://192.0.2.45:8080/turkiye.gov.tr/giris"
+          ]
+        },
+        {
+          "rule_id": "PL-SND-003",
+          "category": "sender",
+          "severity": "medium",
+          "title": "DKIM signature failed",
+          "detail": "The message was altered in transit or the signature was faked.",
+          "evidence": [
+            "dkim=fail"
+          ]
+        },
+        {
+          "rule_id": "PL-SND-005",
+          "category": "sender",
+          "severity": "low",
+          "title": "Return-Path domain differs from From",
+          "detail": "Bounces go to a different domain than the visible sender. Normal for mailing services, suspicious when combined with other findings.",
+          "evidence": [
+            "From: edevlet-iade.example",
+            "Return-Path: bulk-sender.example"
+          ]
+        }
+      ],
+      "iocs": {
+        "urls": [
+          "http://192.0.2.45:8080/turkiye.gov.tr/giris",
+          "https://bit.ly/edv-iade"
+        ],
+        "domains": [
+          "bit.ly",
+          "edevlet-iade.example"
+        ],
+        "ips": [
+          "192.0.2.45"
+        ],
+        "sha256": [],
+        "sender": [
+          "bilgi@edevlet-iade.example"
+        ]
+      }
+    },
+    {
+      "tool": "phishlens",
+      "version": "0.1.0",
+      "file": "06-cargo-encrypted-zip.eml",
+      "message": {
+        "subject": "Kargonuz teslim edilemedi",
+        "from": "noreply@kargo-takip.example",
+        "from_name": "DHL Express",
+        "reply_to": [],
+        "return_path": "noreply@kargo-takip.example",
+        "date": "Mon, 14 Dec 2026 09:30:00 +0000",
+        "message_id": "<cargo@phishlens.example>"
+      },
+      "authentication": {
+        "spf": "softfail",
+        "dkim": "none",
+        "dmarc": "none"
+      },
+      "score": 99,
+      "verdict": "likely phishing",
+      "counts": {
+        "info": 0,
+        "low": 2,
+        "medium": 2,
+        "high": 1,
+        "critical": 1
+      },
+      "findings": [
+        {
+          "rule_id": "PL-ATT-008",
+          "category": "attachments",
+          "severity": "critical",
+          "title": "Archive hides a dangerous file",
+          "detail": "The archive contains files that run code when opened.",
+          "evidence": [
+            "kargo_bilgi.zip (sha256 686250951b14619f…)",
+            "Kargo_Takip_Formu.js"
+          ]
+        },
+        {
+          "rule_id": "PL-ATT-009",
+          "category": "attachments",
+          "severity": "high",
+          "title": "Password-protected archive",
+          "detail": "Encryption stops e-mail scanners from looking inside. The password is written in the e-mail.",
+          "evidence": [
+            "kargo_bilgi.zip (sha256 686250951b14619f…)"
+          ]
+        },
+        {
+          "rule_id": "PL-SND-002",
+          "category": "sender",
+          "severity": "medium",
+          "title": "SPF softfail",
+          "detail": "The sending server is not authorised to send mail for this domain.",
+          "evidence": [
+            "spf=softfail"
+          ]
+        },
+        {
+          "rule_id": "PL-SND-008",
+          "category": "sender",
+          "severity": "medium",
+          "title": "Display name claims DHL, address does not",
+          "detail": "The friendly name shown in the inbox names a brand, but the real address belongs to another domain.",
+          "evidence": [
+            "\"DHL Express\" <noreply@kargo-takip.example>"
+          ]
+        },
+        {
+          "rule_id": "PL-CNT-005",
+          "category": "content",
+          "severity": "low",
+          "title": "Delivery problem bait",
+          "detail": "Fake parcel notices push the user to 'reschedule' or pay a small fee.",
+          "evidence": [
+            "\"kargonuz\"",
+            "\"gonderiniz teslim edilemedi\"",
+            "\"adres bilgi\""
+          ]
+        },
+        {
+          "rule_id": "PL-CNT-006",
+          "category": "content",
+          "severity": "low",
+          "title": "Generic greeting",
+          "detail": "Real providers address you by name; mass phishing cannot.",
+          "evidence": [
+            "\"degerli musteri\""
+          ]
+        }
+      ],
+      "iocs": {
+        "urls": [],
+        "domains": [
+          "kargo-takip.example"
+        ],
+        "ips": [],
+        "sha256": [
+          "686250951b14619fc542ca56ca1e4bb15cecb2e55c75ce830f9c4a8273d06d65"
+        ],
+        "sender": [
+          "noreply@kargo-takip.example"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhishLens report</title>
+<style>
+body{font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f6f7f9;color:#1f2933}
+header{background:#111827;color:#fff;padding:20px 32px}
+header h1{margin:0;font-size:22px} header p{margin:4px 0 0;color:#9ca3af}
+main{max-width:1000px;margin:0 auto;padding:24px}
+table{border-collapse:collapse;width:100%;background:#fff}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #e5e7eb;vertical-align:top}
+th{background:#f3f4f6;font-size:13px;text-transform:uppercase;letter-spacing:.03em}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.pill{color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;white-space:nowrap}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;margin:24px 0;overflow:hidden}
+.card h2{margin:0;padding:16px 20px;font-size:18px;border-bottom:1px solid #e5e7eb;display:flex;justify-content:space-between;gap:12px}
+.meta{padding:12px 20px;font-size:14px;color:#4b5563} .meta b{color:#111827}
+.gauge{height:8px;background:#e5e7eb;border-radius:4px;margin:0 20px 12px}
+.gauge span{display:block;height:8px;border-radius:4px}
+.sev{font-weight:600;text-transform:uppercase;font-size:12px}
+td code.rule{white-space:nowrap;word-break:normal}
+code{font:13px ui-monospace,Consolas,monospace;word-break:break-all;background:#f3f4f6;padding:1px 4px;border-radius:4px}
+footer{color:#6b7280;font-size:13px;text-align:center;padding:24px}
+</style></head><body>
+<header><h1>PhishLens report</h1><p>6 message(s) analysed &middot; PhishLens 0.1.0 &middot; offline, no links were opened</p></header>
+<main>
+<table><thead><tr><th>File</th><th>Subject</th><th class=num>Score</th><th>Verdict</th></tr></thead>
+<tbody><tr><td>01-legit-newsletter.eml</td><td>Aralık bülteni: yeni blog yazıları</td><td class=num>0</td><td><span class=pill style='background:#2b8a3e'>no indicators found</span></td></tr>
+<tr><td>02-paypal-lookalike.eml</td><td>Hesabınız askıya alındı - hemen doğrulayın</td><td class=num>100</td><td><span class=pill style='background:#b42318'>likely phishing</span></td></tr>
+<tr><td>03-invoice-double-extension.eml</td><td>Fatura - Ödeme gecikti (INV-2026-1187)</td><td class=num>100</td><td><span class=pill style='background:#b42318'>likely phishing</span></td></tr>
+<tr><td>04-macro-document.eml</td><td>Yeni maaş tablosu 2027</td><td class=num>50</td><td><span class=pill style='background:#d9480f'>suspicious</span></td></tr>
+<tr><td>05-edevlet-ip-link.eml</td><td>e-Devlet: Adınıza tanımlı iade bulunmaktadır</td><td class=num>100</td><td><span class=pill style='background:#b42318'>likely phishing</span></td></tr>
+<tr><td>06-cargo-encrypted-zip.eml</td><td>Kargonuz teslim edilemedi</td><td class=num>99</td><td><span class=pill style='background:#b42318'>likely phishing</span></td></tr></tbody></table>
+<section class=card>
+<h2><span>Aralık bülteni: yeni blog yazıları</span><span class=pill style='background:#2b8a3e'>0/100 &middot; no indicators found</span></h2>
+<div class=meta><b>File:</b> 01-legit-newsletter.eml<br>
+<b>From:</b> Örnek Blog &lt;bulten@example.com&gt;<br>
+<b>Reply-To:</b> - &middot; <b>Return-Path:</b> bounce@example.com<br>
+<b>Authentication:</b> DKIM=pass, DMARC=pass, SPF=pass<br>
+<b>Attachments:</b> -<br>
+<b>Findings:</b> 0 critical &middot; 0 high &middot; 0 medium &middot; 0 low &middot; 0 info</div>
+<div class=gauge><span style="width:0%;background:#2b8a3e"></span></div>
+<p class=meta>No indicators found.</p>
+</section>
+<section class=card>
+<h2><span>Hesabınız askıya alındı - hemen doğrulayın</span><span class=pill style='background:#b42318'>100/100 &middot; likely phishing</span></h2>
+<div class=meta><b>File:</b> 02-paypal-lookalike.eml<br>
+<b>From:</b> PayPal Güvenlik &lt;service@paypa1-secure.example&gt;<br>
+<b>Reply-To:</b> - &middot; <b>Return-Path:</b> bounce@mailer-x.example<br>
+<b>Authentication:</b> DKIM=none, DMARC=fail, SPF=fail<br>
+<b>Attachments:</b> -<br>
+<b>Findings:</b> 1 critical &middot; 5 high &middot; 2 medium &middot; 2 low &middot; 0 info</div>
+<div class=gauge><span style="width:100%;background:#b42318"></span></div>
+<table><thead><tr><th>Severity</th><th>Rule</th><th>Finding</th></tr></thead><tbody><tr><td class=sev style='color:#b42318'>critical</td><td><code class=rule>PL-LNK-005</code></td><td><b>Look-alike PayPal domain</b><br>The host resembles PayPal but is not one of its real domains.<br><code>hxxp://paypa1-secure[.]example/signin/verify</code></td></tr><tr><td class=sev style='color:#d9480f'>high</td><td><code class=rule>PL-CNT-002</code></td><td><b>Asks for credentials or card data</b><br>Legitimate companies never ask for passwords, PINs or card numbers by e-mail.<br><code>&quot;sifren&quot;</code><br><code>&quot;kart numara&quot;</code></td></tr><tr><td class=sev style='color:#d9480f'>high</td><td><code class=rule>PL-LNK-003</code></td><td><b>Link text hides the real destination</b><br>The link shows one address but opens another.<br><code>shown &quot;hxxps://www[.]paypal[.]com/signin&quot; -&gt; hxxp://paypa1-secure[.]example/signin/verify</code></td></tr><tr><td class=sev style='color:#d9480f'>high</td><td><code class=rule>PL-SND-001</code></td><td><b>DMARC failed</b><br>The receiving server rejected the alignment of paypa1-secure.example with its SPF/DKIM results. The visible From address is probably forged.<br><code>dmarc=fail</code></td></tr><tr><td class=sev style='color:#d9480f'>high</td><td><code class=rule>PL-SND-002</code></td><td><b>SPF fail</b><br>The sending server is not authorised to send mail for this domain.<br><code>spf=fail</code></td></tr><tr><td class=sev style='color:#d9480f'>high</td><td><code class=rule>PL-SND-007</code></td><td><b>Sender domain imitates PayPal</b><br>The From domain looks like a well-known brand but is not one of its real domains.<br><code>paypa1-secure[.]example</code></td></tr><tr><td class=sev style='color:#b08800'>medium</td><td><code class=rule>PL-CNT-001</code></td><td><b>Urgency or threat</b><br>Pressure to act immediately is the core of most phishing.<br><code>&quot;24 saat&quot;</code><br><code>&quot;hemen&quot;</code><br><code>&quot;askiya al&quot;</code><br><code>&quot;kapatilacak&quot;</code></td></tr><tr><td class=sev style='color:#b08800'>medium</td><td><code class=rule>PL-LNK-012</code></td><td><b>Login/payment link without HTTPS</b><br>A sign-in or payment link that is not encrypted.<br><code>hxxp://paypa1-secure[.]example/signin/verify</code></td></tr><tr><td class=sev style='color:#2f6fdd'>low</td><td><code class=rule>PL-CNT-006</code></td><td><b>Generic greeting</b><br>Real providers address you by name; mass phishing cannot.<br><code>&quot;sayin musteri&quot;</code></td></tr><tr><td class=sev style='color:#2f6fdd'>low</td><td><code class=rule>PL-SND-005</code></td><td><b>Return-Path domain differs from From</b><br>Bounces go to a different domain than the visible sender. Normal for mailing services, suspicious when combined with other findings.<br><code>From: paypa1-secure[.]example</code><br><code>Return-Path: mailer-x[.]example</code></td></tr></tbody></table>
+</section>
+<section class=card>
+<h2><span>Fatura - Ödeme gecikti (INV-2026-1187)</span><span class=pill style='background:#b42318'>100/100 &middot; likely phishing</span></h2>
+<div class=meta><b>File:</b> 03-invoice-double-extension.eml<br>
+<b>From:</b> Tedarikçi Muhasebe &lt;muhasebe@tedarikci.example&gt;<br>
+<b>Reply-To:</b> tedarikci.muhasebe@gmail.com &middot; <b>Return-Path:</b> muhasebe@tedarikci.example<br>
+<b>Authentication:</b> DKIM=none, DMARC=none, SPF=softfail<br>
+<b>Attachments:</b> Fatura_INV-2026-1187.pdf.exe<br>
+<b>Findings:</b> 1 critical &middot; 1 high &middot; 3 medium &middot; 0 low &middot; 0 info</div>
+<div class=gauge><span style="width:100%;background:#b42318"></span></div>
+<table><thead><tr><th>Severity</th><th>Rule</th><th>Finding</th></tr></thead><tbody><tr><td class=sev style='color:#b42318'>critical</td><td><code class=rule>PL-ATT-002</code></td><td><b>Double extension</b><br>The file pretends to be .pdf but is really .exe. Windows hides the last extension by default, so the user sees a harmless name.<br><code>Fatura_INV-2026-1187[.]pdf[.]exe (sha256 d98fa38fc50ad695…)</code></td></tr><tr><td class=sev style='color:#d9480f'>high</td><td><code class=rule>PL-SND-006</code></td><td><b>Replies go to a different domain</b><br>Pressing Reply sends the answer to someone other than the visible sender: the classic invoice-fraud / CEO-fraud set-up.<br><code>From: muhasebe@tedarikci[.]example</code><br><code>Reply-To: tedarikci[.]muhasebe@gmail[.]com</code></td></tr><tr><td class=sev style='color:#b08800'>medium</td><td><code class=rule>PL-CNT-001</code></td><td><b>Urgency or threat</b><br>Pressure to act immediately is the core of most phishing.<br><code>&quot;bloke&quot;</code></td></tr><tr><td class=sev style='color:#b08800'>medium</td><td><code class=rule>PL-CNT-003</code></td><td><b>Payment, invoice or refund bait</b><br>Unexpected invoices, refunds and failed payments are the most common lures.<br><code>&quot;fatura&quot;</code><br><code>&quot;odeme&quot;</code><br><code>&quot;iban&quot;</code></td></tr><tr><td class=sev style='color:#b08800'>medium</td><td><code class=rule>PL-SND-002</code></td><td><b>SPF softfail</b><br>The sending server is not authorised to send mail for this domain.<br><code>spf=softfail</code></td></tr></tbody></table>
+</section>
+<section class=card>
+<h2><span>Yeni maaş tablosu 2027</span><span class=pill style='background:#d9480f'>50/100 &middot; suspicious</span></h2>
+<div class=meta><b>File:</b> 04-macro-document.eml<br>
+<b>From:</b> İnsan Kaynakları &lt;ik@sirket-portal.example&gt;<br>
+<b>Reply-To:</b> - &middot; <b>Return-Path:</b> ik@sirket-portal.example<br>
+<b>Authentication:</b> DKIM=pass, DMARC=pass, SPF=pass<br>
+<b>Attachments:</b> maas_tablosu_2027.docm<br>
+<b>Findings:</b> 0 critical &middot; 2 high &middot; 0 medium &middot; 0 low &middot; 0 info</div>
+<div class=gauge><span style="width:50%;background:#d9480f"></span></div>
+<table><thead><tr><th>Severity</th><th>Rule</th><th>Finding</th></tr></thead><tbody><tr><td class=sev style='color:#d9480f'>high</td><td><code class=rule>PL-ATT-007</code></td><td><b>Office document with macros</b><br>The document contains VBA macros, the most common way malware runs from Office files.<br><code>maas_tablosu_2027[.]docm (sha256 26da966372b96354…)</code><br><code>word/vbaProject[.]bin</code></td></tr><tr><td class=sev style='color:#d9480f'>high</td><td><code class=rule>PL-CNT-007</code></td><td><b>Asks to enable macros or editing</b><br>Malicious Office files only work after the user presses &#x27;Enable Content&#x27;.<br><code>&quot;icerigi etkinlestir&quot;</code></td></tr></tbody></table>
+</section>
+<section class=card>
+<h2><span>e-Devlet: Adınıza tanımlı iade bulunmaktadır</span><span class=pill style='background:#b42318'>100/100 &middot; likely phishing</span></h2>
+<div class=meta><b>File:</b> 05-edevlet-ip-link.eml<br>
+<b>From:</b> e-Devlet Kapısı &lt;bilgi@edevlet-iade.example&gt;<br>
+<b>Reply-To:</b> - &middot; <b>Return-Path:</b> x@bulk-sender.example<br>
+<b>Authentication:</b> DKIM=fail, DMARC=fail, SPF=fail<br>
+<b>Attachments:</b> -<br>
+<b>Findings:</b> 0 critical &middot; 5 high &middot; 5 medium &middot; 1 low &middot; 0 info</div>
+<div class=gauge><span style="width:100%;background:#b42318"></span></div>
+<table><thead><tr><th>Severity</th><th>Rule</th><th>Finding</th></tr></thead><tbody><tr><td class=sev style='color:#d9480f'>high</td><td><code class=rule>PL-CNT-002</code></td><td><b>Asks for credentials or card data</b><br>Legitimate companies never ask for passwords, PINs or card numbers by e-mail.<br><code>&quot;tc kimlik&quot;</code><br><code>&quot;kimlik numara&quot;</code></td></tr><tr><td class=sev style='color:#d9480f'>high</td><td><code class=rule>PL-LNK-004</code></td><td><b>Link points to a bare IP address</b><br>Real services use domain names; IP links are typical for throw-away phishing servers.<br><code>hxxp://192[.]0[.]2[.]45:8080/turkiye[.]gov[.]tr/giris</code></td></tr><tr><td class=sev style='color:#d9480f'>high</td><td><code class=rule>PL-SND-001</code></td><td><b>DMARC failed</b><br>The receiving server rejected the alignment of edevlet-iade.example with its SPF/DKIM results. The visible From address is probably forged.<br><code>dmarc=fail</code></td></tr><tr><td class=sev style='color:#d9480f'>high</td><td><code class=rule>PL-SND-002</code></td><td><b>SPF fail</b><br>The sending server is not authorised to send mail for this domain.<br><code>spf=fail</code></td></tr><tr><td class=sev style='color:#d9480f'>high</td><td><code class=rule>PL-SND-007</code></td><td><b>Sender domain imitates e-Devlet</b><br>The From domain looks like a well-known brand but is not one of its real domains.<br><code>edevlet-iade[.]example</code></td></tr><tr><td class=sev style='color:#b08800'>medium</td><td><code class=rule>PL-CNT-001</code></td><td><b>Urgency or threat</b><br>Pressure to act immediately is the core of most phishing.<br><code>&quot;48 saat&quot;</code></td></tr><tr><td class=sev style='color:#b08800'>medium</td><td><code class=rule>PL-CNT-003</code></td><td><b>Payment, invoice or refund bait</b><br>Unexpected invoices, refunds and failed payments are the most common lures.<br><code>&quot;iade&quot;</code></td></tr><tr><td class=sev style='color:#b08800'>medium</td><td><code class=rule>PL-LNK-008</code></td><td><b>URL shortener</b><br>The real destination is hidden behind a shortening service.<br><code>hxxps://bit[.]ly/edv-iade</code></td></tr><tr><td class=sev style='color:#b08800'>medium</td><td><code class=rule>PL-LNK-011</code></td><td><b>Unusual port (8080)</b><br>Web links almost never need an explicit port.<br><code>hxxp://192[.]0[.]2[.]45:8080/turkiye[.]gov[.]tr/giris</code></td></tr><tr><td class=sev style='color:#b08800'>medium</td><td><code class=rule>PL-SND-003</code></td><td><b>DKIM signature failed</b><br>The message was altered in transit or the signature was faked.<br><code>dkim=fail</code></td></tr><tr><td class=sev style='color:#2f6fdd'>low</td><td><code class=rule>PL-SND-005</code></td><td><b>Return-Path domain differs from From</b><br>Bounces go to a different domain than the visible sender. Normal for mailing services, suspicious when combined with other findings.<br><code>From: edevlet-iade[.]example</code><br><code>Return-Path: bulk-sender[.]example</code></td></tr></tbody></table>
+</section>
+<section class=card>
+<h2><span>Kargonuz teslim edilemedi</span><span class=pill style='background:#b42318'>99/100 &middot; likely phishing</span></h2>
+<div class=meta><b>File:</b> 06-cargo-encrypted-zip.eml<br>
+<b>From:</b> DHL Express &lt;noreply@kargo-takip.example&gt;<br>
+<b>Reply-To:</b> - &middot; <b>Return-Path:</b> noreply@kargo-takip.example<br>
+<b>Authentication:</b> DKIM=none, DMARC=none, SPF=softfail<br>
+<b>Attachments:</b> kargo_bilgi.zip<br>
+<b>Findings:</b> 1 critical &middot; 1 high &middot; 2 medium &middot; 2 low &middot; 0 info</div>
+<div class=gauge><span style="width:99%;background:#b42318"></span></div>
+<table><thead><tr><th>Severity</th><th>Rule</th><th>Finding</th></tr></thead><tbody><tr><td class=sev style='color:#b42318'>critical</td><td><code class=rule>PL-ATT-008</code></td><td><b>Archive hides a dangerous file</b><br>The archive contains files that run code when opened.<br><code>kargo_bilgi[.]zip (sha256 686250951b14619f…)</code><br><code>Kargo_Takip_Formu[.]js</code></td></tr><tr><td class=sev style='color:#d9480f'>high</td><td><code class=rule>PL-ATT-009</code></td><td><b>Password-protected archive</b><br>Encryption stops e-mail scanners from looking inside. The password is written in the e-mail.<br><code>kargo_bilgi[.]zip (sha256 686250951b14619f…)</code></td></tr><tr><td class=sev style='color:#b08800'>medium</td><td><code class=rule>PL-SND-002</code></td><td><b>SPF softfail</b><br>The sending server is not authorised to send mail for this domain.<br><code>spf=softfail</code></td></tr><tr><td class=sev style='color:#b08800'>medium</td><td><code class=rule>PL-SND-008</code></td><td><b>Display name claims DHL, address does not</b><br>The friendly name shown in the inbox names a brand, but the real address belongs to another domain.<br><code>&quot;DHL Express&quot; &lt;noreply@kargo-takip[.]example&gt;</code></td></tr><tr><td class=sev style='color:#2f6fdd'>low</td><td><code class=rule>PL-CNT-005</code></td><td><b>Delivery problem bait</b><br>Fake parcel notices push the user to &#x27;reschedule&#x27; or pay a small fee.<br><code>&quot;kargonuz&quot;</code><br><code>&quot;gonderiniz teslim edilemedi&quot;</code><br><code>&quot;adres bilgi&quot;</code></td></tr><tr><td class=sev style='color:#2f6fdd'>low</td><td><code class=rule>PL-CNT-006</code></td><td><b>Generic greeting</b><br>Real providers address you by name; mass phishing cannot.<br><code>&quot;degerli musteri&quot;</code></td></tr></tbody></table>
+</section>
+</main>
+<footer>URLs are defanged (hxxp, [.]) so nothing in this report is clickable.</footer>
+</body></html>

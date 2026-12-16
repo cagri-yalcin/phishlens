@@ -1,0 +1,44 @@
+Authentication-Results: mx.alici.example; spf=fail
+ smtp.mailfrom=paypa1-secure.example; dkim=none; dmarc=fail
+ header.from=paypa1-secure.example
+Received: from relay.gonderen.example (relay.gonderen.example [203.0.113.66])
+ by mx.alici.example with ESMTPS; Mon, 14 Dec 2026 09:30:00 +0000
+Received:
+ from localhost by relay.gonderen.example; Mon, 14 Dec 2026 09:30:00 +0000
+Return-Path: <bounce@mailer-x.example>
+From: PayPal =?utf-8?q?G=C3=BCvenlik?= <service@paypa1-secure.example>
+To: ayse@alici.example
+Subject: =?utf-8?b?SGVzYWLEsW7EsXogYXNrxLF5YSBhbMSxbmTEsSAtIGhlbWVuIGRvxJ9y?=
+ =?utf-8?q?ulay=C4=B1n?=
+Date: Mon, 14 Dec 2026 09:30:00 +0000
+Message-ID: <paypal@phishlens.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============8661382387718448374=="
+
+--===============8661382387718448374==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
+
+U2F5xLFuIG3DvMWfdGVyaSwgaGVzYWLEsW7EsXpkYSBvbGHEn2FuZMSxxZ/EsSBiaXIgacWfbGVt
+IHRlc3BpdCBlZGlsZGkuIDI0IHNhYXQgacOnaW5kZSBkb8SfcnVsYW1henNhbsSxeiBoZXNhYsSx
+bsSxeiBrYXBhdMSxbGFjYWsuCg==
+
+--===============8661382387718448374==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Say=C4=B1n m=C3=BC=C5=9Fteri,</p>
+<p>Hesab=C4=B1n=C4=B1zda ola=C4=9Fand=C4=B1=C5=9F=C4=B1 bir giri=C5=9F tespit=
+ edildi. <b>24 saat</b> i=C3=A7inde
+hesab=C4=B1n=C4=B1z=C4=B1 do=C4=9Frulamazsan=C4=B1z hesab=C4=B1n=C4=B1z <b>ka=
+pat=C4=B1lacak</b>.</p>
+<p><a href=3D"http://paypa1-secure.example/signin/verify">https://www.paypal.=
+com/signin</a></p>
+<p>L=C3=BCtfen =C5=9Fifrenizi ve kart numaran=C4=B1z=C4=B1 g=C3=BCncelleyin.<=
+/p>
+</body></html>
+
+--===============8661382387718448374==--
