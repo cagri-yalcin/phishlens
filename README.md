@@ -6,7 +6,7 @@
 
 PhishLens reads a suspicious e-mail file (`.eml`), checks the sender, every link, every attachment and the wording, and tells you how risky it is: from **0** (looks fine) to **100** (almost certainly phishing).
 
-![tests](https://img.shields.io/badge/tests-120%20passing-brightgreen?style=for-the-badge)
+[![tests](https://img.shields.io/github/actions/workflow/status/cagri-yalcin/phishlens/tests.yml?branch=main&label=tests&style=for-the-badge&logo=github)](https://github.com/cagri-yalcin/phishlens/actions/workflows/tests.yml)
 ![python](https://img.shields.io/badge/python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![dependencies](https://img.shields.io/badge/dependencies-zero-lightgrey?style=for-the-badge)
 ![offline](https://img.shields.io/badge/runs-100%25%20offline-6f42c1?style=for-the-badge)
