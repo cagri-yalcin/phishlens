@@ -7,9 +7,9 @@
       "version": "0.1.0",
       "file": "01-legit-newsletter.eml",
       "message": {
-        "subject": "Aralık bülteni: yeni blog yazıları",
-        "from": "bulten@example.com",
-        "from_name": "Örnek Blog",
+        "subject": "December newsletter: new on the blog",
+        "from": "newsletter@example.com",
+        "from_name": "Example Blog",
         "reply_to": [],
         "return_path": "bounce@example.com",
         "date": "Mon, 14 Dec 2026 09:30:00 +0000",
@@ -32,8 +32,8 @@
       "findings": [],
       "iocs": {
         "urls": [
-          "https://example.com/abonelik/iptal",
-          "https://example.com/blog"
+          "https://example.com/blog",
+          "https://example.com/newsletter/unsubscribe"
         ],
         "domains": [
           "example.com"
@@ -41,7 +41,7 @@
         "ips": [],
         "sha256": [],
         "sender": [
-          "bulten@example.com"
+          "newsletter@example.com"
         ]
       }
     },
@@ -50,9 +50,9 @@
       "version": "0.1.0",
       "file": "02-paypal-lookalike.eml",
       "message": {
-        "subject": "Hesabınız askıya alındı - hemen doğrulayın",
+        "subject": "Your account is suspended - verify it now",
         "from": "service@paypa1-secure.example",
-        "from_name": "PayPal Güvenlik",
+        "from_name": "PayPal Security",
         "reply_to": [],
         "return_path": "bounce@mailer-x.example",
         "date": "Mon, 14 Dec 2026 09:30:00 +0000",
@@ -90,8 +90,8 @@
           "title": "Asks for credentials or card data",
           "detail": "Legitimate companies never ask for passwords, PINs or card numbers by e-mail.",
           "evidence": [
-            "\"sifren\"",
-            "\"kart numara\""
+            "\"verify your account\"",
+            "\"card number\""
           ]
         },
         {
@@ -141,10 +141,9 @@
           "title": "Urgency or threat",
           "detail": "Pressure to act immediately is the core of most phishing.",
           "evidence": [
-            "\"24 saat\"",
-            "\"hemen\"",
-            "\"askiya al\"",
-            "\"kapatilacak\""
+            "\"within 24 hours\"",
+            "\"suspended\"",
+            "\"will be closed\""
           ]
         },
         {
@@ -164,7 +163,7 @@
           "title": "Generic greeting",
           "detail": "Real providers address you by name; mass phishing cannot.",
           "evidence": [
-            "\"sayin musteri\""
+            "\"dear customer\""
           ]
         },
         {
@@ -198,13 +197,13 @@
       "version": "0.1.0",
       "file": "03-invoice-double-extension.eml",
       "message": {
-        "subject": "Fatura - Ödeme gecikti (INV-2026-1187)",
-        "from": "muhasebe@tedarikci.example",
-        "from_name": "Tedarikçi Muhasebe",
+        "subject": "Invoice - payment overdue (INV-2026-1187)",
+        "from": "accounts@supplier.example",
+        "from_name": "Supplier Accounts",
         "reply_to": [
-          "tedarikci.muhasebe@gmail.com"
+          "supplier.accounts@gmail.com"
         ],
-        "return_path": "muhasebe@tedarikci.example",
+        "return_path": "accounts@supplier.example",
         "date": "Mon, 14 Dec 2026 09:30:00 +0000",
         "message_id": "<invoice@phishlens.example>"
       },
@@ -230,7 +229,7 @@
           "title": "Double extension",
           "detail": "The file pretends to be .pdf but is really .exe. Windows hides the last extension by default, so the user sees a harmless name.",
           "evidence": [
-            "Fatura_INV-2026-1187.pdf.exe (sha256 d98fa38fc50ad695…)"
+            "Invoice_INV-2026-1187.pdf.exe (sha256 d98fa38fc50ad695…)"
           ]
         },
         {
@@ -240,8 +239,8 @@
           "title": "Replies go to a different domain",
           "detail": "Pressing Reply sends the answer to someone other than the visible sender: the classic invoice-fraud / CEO-fraud set-up.",
           "evidence": [
-            "From: muhasebe@tedarikci.example",
-            "Reply-To: tedarikci.muhasebe@gmail.com"
+            "From: accounts@supplier.example",
+            "Reply-To: supplier.accounts@gmail.com"
           ]
         },
         {
@@ -251,7 +250,7 @@
           "title": "Urgency or threat",
           "detail": "Pressure to act immediately is the core of most phishing.",
           "evidence": [
-            "\"bloke\""
+            "\"suspended\""
           ]
         },
         {
@@ -261,9 +260,10 @@
           "title": "Payment, invoice or refund bait",
           "detail": "Unexpected invoices, refunds and failed payments are the most common lures.",
           "evidence": [
-            "\"fatura\"",
-            "\"odeme\"",
-            "\"iban\""
+            "\"iban\"",
+            "\"invoice\"",
+            "\"payment overdue\"",
+            "\"bank details\""
           ]
         },
         {
@@ -280,15 +280,15 @@
       "iocs": {
         "urls": [],
         "domains": [
-          "tedarikci.example"
+          "supplier.example"
         ],
         "ips": [],
         "sha256": [
           "d98fa38fc50ad695f6c6e0d5e75ef0a79483779f5db0bddedd2fac68c9747473"
         ],
         "sender": [
-          "muhasebe@tedarikci.example",
-          "tedarikci.muhasebe@gmail.com"
+          "accounts@supplier.example",
+          "supplier.accounts@gmail.com"
         ]
       }
     },
@@ -297,11 +297,11 @@
       "version": "0.1.0",
       "file": "04-macro-document.eml",
       "message": {
-        "subject": "Yeni maaş tablosu 2027",
-        "from": "ik@sirket-portal.example",
-        "from_name": "İnsan Kaynakları",
+        "subject": "New salary table 2027",
+        "from": "hr@company-portal.example",
+        "from_name": "Human Resources",
         "reply_to": [],
-        "return_path": "ik@sirket-portal.example",
+        "return_path": "hr@company-portal.example",
         "date": "Mon, 14 Dec 2026 09:30:00 +0000",
         "message_id": "<macro@phishlens.example>"
       },
@@ -327,7 +327,7 @@
           "title": "Office document with macros",
           "detail": "The document contains VBA macros, the most common way malware runs from Office files.",
           "evidence": [
-            "maas_tablosu_2027.docm (sha256 26da966372b96354…)",
+            "salary_table_2027.docm (sha256 6f5ff7620b9c0451…)",
             "word/vbaProject.bin"
           ]
         },
@@ -338,21 +338,21 @@
           "title": "Asks to enable macros or editing",
           "detail": "Malicious Office files only work after the user presses 'Enable Content'.",
           "evidence": [
-            "\"icerigi etkinlestir\""
+            "\"enable content\""
           ]
         }
       ],
       "iocs": {
         "urls": [],
         "domains": [
-          "sirket-portal.example"
+          "company-portal.example"
         ],
         "ips": [],
         "sha256": [
-          "26da966372b96354a8562d5004e775d6b133851c3c0ba4efc4fac8942e21c0d3"
+          "6f5ff7620b9c0451bae0b51c02f22633be651f41804ffa1b87923d03929ca932"
         ],
         "sender": [
-          "ik@sirket-portal.example"
+          "hr@company-portal.example"
         ]
       }
     },
@@ -361,9 +361,9 @@
       "version": "0.1.0",
       "file": "05-edevlet-ip-link.eml",
       "message": {
-        "subject": "e-Devlet: Adınıza tanımlı iade bulunmaktadır",
-        "from": "bilgi@edevlet-iade.example",
-        "from_name": "e-Devlet Kapısı",
+        "subject": "e-Devlet: a tax refund is waiting for you",
+        "from": "info@edevlet-refund.example",
+        "from_name": "e-Devlet Gateway",
         "reply_to": [],
         "return_path": "x@bulk-sender.example",
         "date": "Mon, 14 Dec 2026 09:30:00 +0000",
@@ -391,8 +391,7 @@
           "title": "Asks for credentials or card data",
           "detail": "Legitimate companies never ask for passwords, PINs or card numbers by e-mail.",
           "evidence": [
-            "\"tc kimlik\"",
-            "\"kimlik numara\""
+            "\"card number\""
           ]
         },
         {
@@ -402,7 +401,7 @@
           "title": "Link points to a bare IP address",
           "detail": "Real services use domain names; IP links are typical for throw-away phishing servers.",
           "evidence": [
-            "http://192.0.2.45:8080/turkiye.gov.tr/giris"
+            "http://192.0.2.45:8080/turkiye.gov.tr/login"
           ]
         },
         {
@@ -410,7 +409,7 @@
           "category": "sender",
           "severity": "high",
           "title": "DMARC failed",
-          "detail": "The receiving server rejected the alignment of edevlet-iade.example with its SPF/DKIM results. The visible From address is probably forged.",
+          "detail": "The receiving server rejected the alignment of edevlet-refund.example with its SPF/DKIM results. The visible From address is probably forged.",
           "evidence": [
             "dmarc=fail"
           ]
@@ -432,7 +431,7 @@
           "title": "Sender domain imitates e-Devlet",
           "detail": "The From domain looks like a well-known brand but is not one of its real domains.",
           "evidence": [
-            "edevlet-iade.example"
+            "edevlet-refund.example"
           ]
         },
         {
@@ -442,7 +441,7 @@
           "title": "Urgency or threat",
           "detail": "Pressure to act immediately is the core of most phishing.",
           "evidence": [
-            "\"48 saat\""
+            "\"within 48 hours\""
           ]
         },
         {
@@ -452,7 +451,7 @@
           "title": "Payment, invoice or refund bait",
           "detail": "Unexpected invoices, refunds and failed payments are the most common lures.",
           "evidence": [
-            "\"iade\""
+            "\"refund\""
           ]
         },
         {
@@ -462,7 +461,7 @@
           "title": "URL shortener",
           "detail": "The real destination is hidden behind a shortening service.",
           "evidence": [
-            "https://bit.ly/edv-iade"
+            "https://bit.ly/edv-refund"
           ]
         },
         {
@@ -472,7 +471,7 @@
           "title": "Unusual port (8080)",
           "detail": "Web links almost never need an explicit port.",
           "evidence": [
-            "http://192.0.2.45:8080/turkiye.gov.tr/giris"
+            "http://192.0.2.45:8080/turkiye.gov.tr/login"
           ]
         },
         {
@@ -492,26 +491,26 @@
           "title": "Return-Path domain differs from From",
           "detail": "Bounces go to a different domain than the visible sender. Normal for mailing services, suspicious when combined with other findings.",
           "evidence": [
-            "From: edevlet-iade.example",
+            "From: edevlet-refund.example",
             "Return-Path: bulk-sender.example"
           ]
         }
       ],
       "iocs": {
         "urls": [
-          "http://192.0.2.45:8080/turkiye.gov.tr/giris",
-          "https://bit.ly/edv-iade"
+          "http://192.0.2.45:8080/turkiye.gov.tr/login",
+          "https://bit.ly/edv-refund"
         ],
         "domains": [
           "bit.ly",
-          "edevlet-iade.example"
+          "edevlet-refund.example"
         ],
         "ips": [
           "192.0.2.45"
         ],
         "sha256": [],
         "sender": [
-          "bilgi@edevlet-iade.example"
+          "info@edevlet-refund.example"
         ]
       }
     },
@@ -520,11 +519,11 @@
       "version": "0.1.0",
       "file": "06-cargo-encrypted-zip.eml",
       "message": {
-        "subject": "Kargonuz teslim edilemedi",
-        "from": "noreply@kargo-takip.example",
+        "subject": "Your parcel could not be delivered",
+        "from": "noreply@parcel-tracking.example",
         "from_name": "DHL Express",
         "reply_to": [],
-        "return_path": "noreply@kargo-takip.example",
+        "return_path": "noreply@parcel-tracking.example",
         "date": "Mon, 14 Dec 2026 09:30:00 +0000",
         "message_id": "<cargo@phishlens.example>"
       },
@@ -550,8 +549,8 @@
           "title": "Archive hides a dangerous file",
           "detail": "The archive contains files that run code when opened.",
           "evidence": [
-            "kargo_bilgi.zip (sha256 686250951b14619f…)",
-            "Kargo_Takip_Formu.js"
+            "parcel_info.zip (sha256 3a2dd66855ca0edf…)",
+            "Parcel_Tracking_Form.js"
           ]
         },
         {
@@ -561,7 +560,7 @@
           "title": "Password-protected archive",
           "detail": "Encryption stops e-mail scanners from looking inside. The password is written in the e-mail.",
           "evidence": [
-            "kargo_bilgi.zip (sha256 686250951b14619f…)"
+            "parcel_info.zip (sha256 3a2dd66855ca0edf…)"
           ]
         },
         {
@@ -581,7 +580,7 @@
           "title": "Display name claims DHL, address does not",
           "detail": "The friendly name shown in the inbox names a brand, but the real address belongs to another domain.",
           "evidence": [
-            "\"DHL Express\" <noreply@kargo-takip.example>"
+            "\"DHL Express\" <noreply@parcel-tracking.example>"
           ]
         },
         {
@@ -591,9 +590,7 @@
           "title": "Delivery problem bait",
           "detail": "Fake parcel notices push the user to 'reschedule' or pay a small fee.",
           "evidence": [
-            "\"kargonuz\"",
-            "\"gonderiniz teslim edilemedi\"",
-            "\"adres bilgi\""
+            "\"parcel\""
           ]
         },
         {
@@ -603,21 +600,21 @@
           "title": "Generic greeting",
           "detail": "Real providers address you by name; mass phishing cannot.",
           "evidence": [
-            "\"degerli musteri\""
+            "\"dear customer\""
           ]
         }
       ],
       "iocs": {
         "urls": [],
         "domains": [
-          "kargo-takip.example"
+          "parcel-tracking.example"
         ],
         "ips": [],
         "sha256": [
-          "686250951b14619fc542ca56ca1e4bb15cecb2e55c75ce830f9c4a8273d06d65"
+          "3a2dd66855ca0edf97a8072a80fb38748d432248b20c4caf08be7cddbe9154ae"
         ],
         "sender": [
-          "noreply@kargo-takip.example"
+          "noreply@parcel-tracking.example"
         ]
       }
     }

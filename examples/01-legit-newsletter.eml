@@ -1,40 +1,41 @@
-Authentication-Results: mx.alici.example; spf=pass smtp.mailfrom=example.com;
- dkim=pass header.d=example.com; dmarc=pass header.from=example.com
-Received: from relay.gonderen.example (relay.gonderen.example [198.51.100.7])
- by mx.alici.example with ESMTPS; Mon, 14 Dec 2026 09:30:00 +0000
+Authentication-Results: mx.recipient.example; spf=pass
+ smtp.mailfrom=example.com; dkim=pass header.d=example.com; dmarc=pass
+ header.from=example.com
+Received: from relay.sender.example (relay.sender.example [198.51.100.7]) by
+ mx.recipient.example with ESMTPS; Mon, 14 Dec 2026 09:30:00 +0000
 Received:
- from localhost by relay.gonderen.example; Mon, 14 Dec 2026 09:30:00 +0000
+ from localhost by relay.sender.example; Mon, 14 Dec 2026 09:30:00 +0000
 Return-Path: <bounce@example.com>
-From: =?utf-8?q?=C3=96rnek?= Blog <bulten@example.com>
-To: ayse@alici.example
-Subject: =?utf-8?q?Aral=C4=B1k_b=C3=BClteni=3A_yeni_blog_yaz=C4=B1lar=C4=B1?=
+From: Example Blog <newsletter@example.com>
+To: alice@recipient.example
+Subject: December newsletter: new on the blog
 Date: Mon, 14 Dec 2026 09:30:00 +0000
 Message-ID: <newsletter@phishlens.example>
-List-Unsubscribe: <https://example.com/abonelik/iptal>
+List-Unsubscribe: <https://example.com/newsletter/unsubscribe>
 MIME-Version: 1.0
 Content-Type: multipart/alternative;
- boundary="===============6818710580051565064=="
+ boundary="===============5348784807579940033=="
 
---===============6818710580051565064==
+--===============5348784807579940033==
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-Merhaba Ayşe,
+Hi Alice,
 
-Bu ay üç yeni yazı yayımladık.
-Okumak için: https://example.com/blog
+We published three new posts this month.
+Read them here: https://example.com/blog
 
-Abonelikten çıkmak için: https://example.com/abonelik/iptal
+To unsubscribe: https://example.com/newsletter/unsubscribe
 
---===============6818710580051565064==
+--===============5348784807579940033==
 Content-Type: text/html; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 MIME-Version: 1.0
 
-<html><body><p>Merhaba Ayşe,</p>
-<p>Bu ay üç yeni yazı yayımladık.</p>
+<html><body><p>Hi Alice,</p>
+<p>We published three new posts this month.</p>
 <p><a href="https://example.com/blog">example.com/blog</a></p>
-<p><a href="https://example.com/abonelik/iptal">Abonelikten çık</a></p>
+<p><a href="https://example.com/newsletter/unsubscribe">Unsubscribe</a></p>
 </body></html>
 
---===============6818710580051565064==--
+--===============5348784807579940033==--

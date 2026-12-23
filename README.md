@@ -229,13 +229,13 @@ Files are only read as bytes. Each one gets a SHA-256 hash for threat-intel look
 
 | Rule | Severity | What it catches (Turkish + English) |
 |---|---|---|
-| `PL-CNT-001` | Medium | Urgency / threats: *24 saat, acil, hesabınız kapatılacak, suspended, act now* |
+| `PL-CNT-001` | Medium | Urgency / threats: *within 24 hours, urgent, will be closed, suspended, act now*, and the Turkish equivalents |
 | `PL-CNT-002` | High | Asks for passwords, card data, CVV, TC kimlik no, SMS codes |
 | `PL-CNT-003` | Medium | Invoice, refund, failed payment, IBAN-change bait |
 | `PL-CNT-004` | Low | "You won", gift card, prize bait |
 | `PL-CNT-005` | Low | Fake delivery problem: *kargonuz teslim edilemedi, customs fee* |
-| `PL-CNT-006` | Low | Generic greeting: *Sayın müşteri, Dear customer* |
-| `PL-CNT-007` | High | "İçeriği Etkinleştir" / "Enable Content" prompts for macros |
+| `PL-CNT-006` | Low | Generic greeting: *Dear customer, Dear user*, and the Turkish equivalents |
+| `PL-CNT-007` | High | "Enable Content" prompts for macros, in English and Turkish |
 
 Turkish characters are normalised, so `HESABINIZ`, `hesabınız` and `hesabiniz` all match.
 

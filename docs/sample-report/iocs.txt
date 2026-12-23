@@ -2,10 +2,10 @@
 # links in a legitimate newsletter are listed too.
 
 ## 01-legit-newsletter.eml  score=0  verdict=no indicators found
-sender	bulten@example[.]com
+sender	newsletter@example[.]com
 domains	example[.]com
-urls	hxxps://example[.]com/abonelik/iptal
 urls	hxxps://example[.]com/blog
+urls	hxxps://example[.]com/newsletter/unsubscribe
 
 ## 02-paypal-lookalike.eml  score=100  verdict=likely phishing
 sender	service@paypa1-secure[.]example
@@ -13,25 +13,25 @@ domains	paypa1-secure[.]example
 urls	hxxp://paypa1-secure[.]example/signin/verify
 
 ## 03-invoice-double-extension.eml  score=100  verdict=likely phishing
-sender	muhasebe@tedarikci[.]example
-sender	tedarikci[.]muhasebe@gmail[.]com
-domains	tedarikci[.]example
+sender	accounts@supplier[.]example
+sender	supplier[.]accounts@gmail[.]com
+domains	supplier[.]example
 sha256	d98fa38fc50ad695f6c6e0d5e75ef0a79483779f5db0bddedd2fac68c9747473
 
 ## 04-macro-document.eml  score=50  verdict=suspicious
-sender	ik@sirket-portal[.]example
-domains	sirket-portal[.]example
-sha256	26da966372b96354a8562d5004e775d6b133851c3c0ba4efc4fac8942e21c0d3
+sender	hr@company-portal[.]example
+domains	company-portal[.]example
+sha256	6f5ff7620b9c0451bae0b51c02f22633be651f41804ffa1b87923d03929ca932
 
 ## 05-edevlet-ip-link.eml  score=100  verdict=likely phishing
-sender	bilgi@edevlet-iade[.]example
+sender	info@edevlet-refund[.]example
 domains	bit[.]ly
-domains	edevlet-iade[.]example
+domains	edevlet-refund[.]example
 ips	192[.]0[.]2[.]45
-urls	hxxp://192[.]0[.]2[.]45:8080/turkiye[.]gov[.]tr/giris
-urls	hxxps://bit[.]ly/edv-iade
+urls	hxxp://192[.]0[.]2[.]45:8080/turkiye[.]gov[.]tr/login
+urls	hxxps://bit[.]ly/edv-refund
 
 ## 06-cargo-encrypted-zip.eml  score=99  verdict=likely phishing
-sender	noreply@kargo-takip[.]example
-domains	kargo-takip[.]example
-sha256	686250951b14619fc542ca56ca1e4bb15cecb2e55c75ce830f9c4a8273d06d65
+sender	noreply@parcel-tracking[.]example
+domains	parcel-tracking[.]example
+sha256	3a2dd66855ca0edf97a8072a80fb38748d432248b20c4caf08be7cddbe9154ae

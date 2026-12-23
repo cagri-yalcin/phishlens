@@ -1,36 +1,37 @@
-Authentication-Results: mx.alici.example; spf=softfail
- smtp.mailfrom=kargo-takip.example; dkim=none; dmarc=none
-Received: from relay.gonderen.example (relay.gonderen.example [198.51.100.7])
- by mx.alici.example with ESMTPS; Mon, 14 Dec 2026 09:30:00 +0000
+Authentication-Results: mx.recipient.example; spf=softfail
+ smtp.mailfrom=parcel-tracking.example; dkim=none; dmarc=none
+Received: from relay.sender.example (relay.sender.example [198.51.100.7]) by
+ mx.recipient.example with ESMTPS; Mon, 14 Dec 2026 09:30:00 +0000
 Received:
- from localhost by relay.gonderen.example; Mon, 14 Dec 2026 09:30:00 +0000
-Return-Path: <noreply@kargo-takip.example>
-From: "DHL Express" <noreply@kargo-takip.example>
-To: ayse@alici.example
-Subject: Kargonuz teslim edilemedi
+ from localhost by relay.sender.example; Mon, 14 Dec 2026 09:30:00 +0000
+Return-Path: <noreply@parcel-tracking.example>
+From: "DHL Express" <noreply@parcel-tracking.example>
+To: alice@recipient.example
+Subject: Your parcel could not be delivered
 Date: Mon, 14 Dec 2026 09:30:00 +0000
 Message-ID: <cargo@phishlens.example>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="===============8766550240512156154=="
+Content-Type: multipart/mixed; boundary="===============7953231767046236698=="
 
---===============8766550240512156154==
+--===============7953231767046236698==
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
-De=C4=9Ferli m=C3=BC=C5=9Fterimiz,
+Dear customer,
 
-G=C3=B6nderiniz teslim edilemedi. Adres bilgilerinizi g=C3=BCncellemek i=C3=
-=A7in ekteki formu doldurun.
-=C5=9Eifre: 2026
+We could not deliver your parcel. Fill in the attached form to update your ad=
+dress.
+Password: 2026
 
---===============8766550240512156154==
+--===============7953231767046236698==
 Content-Type: application/zip
 Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="kargo_bilgi.zip"
+Content-Disposition: attachment; filename="parcel_info.zip"
 MIME-Version: 1.0
 
-UEsDBBQAAQAAAJWdkF1cSVr4IQAAACEAAAAUAAAAS2FyZ29fVGFraXBfRm9ybXUuanMvLyBQaGlz
-aExlbnMgZGVtbyAtIG5vdCBhIHNjcmlwdApQSwECFAMUAAEAAACVnZBdXEla+CEAAAAhAAAAFAAA
-AAAAAAAAAAAAgAEAAAAAS2FyZ29fVGFraXBfRm9ybXUuanNQSwUGAAAAAAEAAQBCAAAAUwAAAAAA
+UEsDBBQAAQAAAOtul11cSVr4IQAAACEAAAAXAAAAUGFyY2VsX1RyYWNraW5nX0Zvcm0uanMvLyBQ
+aGlzaExlbnMgZGVtbyAtIG5vdCBhIHNjcmlwdApQSwECFAMUAAEAAADrbpddXEla+CEAAAAhAAAA
+FwAAAAAAAAAAAAAAgAEAAAAAUGFyY2VsX1RyYWNraW5nX0Zvcm0uanNQSwUGAAAAAAEAAQBFAAAA
+VgAAAAAA
 
---===============8766550240512156154==--
+--===============7953231767046236698==--

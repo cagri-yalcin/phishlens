@@ -1,34 +1,35 @@
-Authentication-Results: mx.alici.example; spf=softfail
- smtp.mailfrom=tedarikci.example; dkim=none; dmarc=none
-Received: from relay.gonderen.example (relay.gonderen.example [198.51.100.7])
- by mx.alici.example with ESMTPS; Mon, 14 Dec 2026 09:30:00 +0000
+Authentication-Results: mx.recipient.example; spf=softfail
+ smtp.mailfrom=supplier.example; dkim=none; dmarc=none
+Received: from relay.sender.example (relay.sender.example [198.51.100.7]) by
+ mx.recipient.example with ESMTPS; Mon, 14 Dec 2026 09:30:00 +0000
 Received:
- from localhost by relay.gonderen.example; Mon, 14 Dec 2026 09:30:00 +0000
-Return-Path: <muhasebe@tedarikci.example>
-From: =?utf-8?q?Tedarik=C3=A7i?= Muhasebe <muhasebe@tedarikci.example>
-To: ayse@alici.example
-Reply-To: tedarikci.muhasebe@gmail.com
-Subject: Fatura - =?utf-8?q?=C3=96deme?= gecikti (INV-2026-1187)
+ from localhost by relay.sender.example; Mon, 14 Dec 2026 09:30:00 +0000
+Return-Path: <accounts@supplier.example>
+From: Supplier Accounts <accounts@supplier.example>
+To: alice@recipient.example
+Reply-To: supplier.accounts@gmail.com
+Subject: Invoice - payment overdue (INV-2026-1187)
 Date: Mon, 14 Dec 2026 09:30:00 +0000
 Message-ID: <invoice@phishlens.example>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="===============0980489879569334341=="
+Content-Type: multipart/mixed; boundary="===============6698881535377225958=="
 
---===============0980489879569334341==
+--===============6698881535377225958==
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Transfer-Encoding: quoted-printable
 
-TWVyaGFiYSwKCkVrdGUgZ2VjaWtlbiBmYXR1cmFuxLF6IGJ1bHVubWFrdGFkxLFyLiDDlmRlbWUg
-eWFwxLFsbWF6c2EgaGVzYWLEsW7EsXogYmxva2UgZWRpbGVjZWt0aXIuIElCQU4gZGXEn2nFn2lr
-bGnEn2kgacOnaW4gbMO8dGZlbiBidSBlLXBvc3RhecSxIHlhbsSxdGxhecSxbi4K
+Hello,
 
---===============0980489879569334341==
+Your overdue invoice is attached. Your account will be suspended if it is not=
+ paid. Our bank details have changed: reply to this e-mail for the new IBAN.
+
+--===============6698881535377225958==
 Content-Type: application/pdf
 Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="Fatura_INV-2026-1187.pdf.exe"
+Content-Disposition: attachment; filename="Invoice_INV-2026-1187.pdf.exe"
 MIME-Version: 1.0
 
 TVqQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAFBoaXNoTGVucyBkZW1vIC0gbm90IGEgcHJvZ3JhbQ==
 
---===============0980489879569334341==--
+--===============6698881535377225958==--

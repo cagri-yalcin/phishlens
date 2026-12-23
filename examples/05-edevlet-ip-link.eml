@@ -1,23 +1,21 @@
-Authentication-Results: mx.alici.example; spf=fail
- smtp.mailfrom=edevlet-iade.example; dkim=fail; dmarc=fail
- header.from=edevlet-iade.example
-Received: from relay.gonderen.example (relay.gonderen.example [192.0.2.45]) by
- mx.alici.example with ESMTPS; Mon, 14 Dec 2026 09:30:00 +0000
+Authentication-Results: mx.recipient.example; spf=fail
+ smtp.mailfrom=edevlet-refund.example; dkim=fail; dmarc=fail
+ header.from=edevlet-refund.example
+Received: from relay.sender.example (relay.sender.example [192.0.2.45]) by
+ mx.recipient.example with ESMTPS; Mon, 14 Dec 2026 09:30:00 +0000
 Received:
- from localhost by relay.gonderen.example; Mon, 14 Dec 2026 09:30:00 +0000
+ from localhost by relay.sender.example; Mon, 14 Dec 2026 09:30:00 +0000
 Return-Path: <x@bulk-sender.example>
-From: e-Devlet =?utf-8?q?Kap=C4=B1s=C4=B1?= <bilgi@edevlet-iade.example>
-To: ayse@alici.example
-Subject: e-Devlet: =?utf-8?b?QWTEsW7EsXphIHRhbsSxbWzEsSBpYWRlIGJ1bHVubWFr?=
- =?utf-8?q?tad=C4=B1r?=
+From: e-Devlet Gateway <info@edevlet-refund.example>
+To: alice@recipient.example
+Subject: e-Devlet: a tax refund is waiting for you
 Date: Mon, 14 Dec 2026 09:30:00 +0000
 Message-ID: <edevlet@phishlens.example>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
 
-Say=C4=B1n vatanda=C5=9F=C4=B1m=C4=B1z, ad=C4=B1n=C4=B1za 1.250 TL vergi iade=
-si tan=C4=B1mlanm=C4=B1=C5=9Ft=C4=B1r. =C4=B0adeyi almak i=C3=A7in 48 saat i=
-=C3=A7inde TC kimlik numaran=C4=B1z ve kart bilgilerinizle giri=C5=9F yap=C4=
-=B1n=C4=B1z: http://192.0.2.45:8080/turkiye.gov.tr/giris
-Alternatif ba=C4=9Flant=C4=B1: https://bit.ly/edv-iade
+Dear citizen, a tax refund of 1,250 TL has been approved for you. To receive =
+it, sign in within 48 hours and verify your national ID and card number: http=
+://192.0.2.45:8080/turkiye.gov.tr/login
+Alternative link: https://bit.ly/edv-refund
